@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    {% load bootstrap4 %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Course App - List of Courses</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript jquery='full' %}
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Online Course App</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Courses</h1>
+        <div class="row">
+            {% for course in course_list %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ course.name }}</h5>
+                            <p class="card-text">{{ course.description }}</p>
+                            <a href="{% url 'onlinecourse:course_details' course.id %}" class="btn btn-primary">Course Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No courses found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

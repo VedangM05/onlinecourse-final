@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    {% load bootstrap4 %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Result - {{ course.name }}</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript jquery='full' %}
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Online Course App</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4 text-center">
+        <h1>Exam Result for {{ course.name }}</h1>
+
+        {% if passed %}
+            <div class="alert alert-success mt-4">
+                <h2>Congratulations!</h2>
+                <p>You have successfully passed the exam for <strong>{{ course.name }}</strong>.</p>
+                <h3>Your Total Score: {{ total_score }}</h3>
+            </div>
+        {% else %}
+            <div class="alert alert-danger mt-4">
+                <h2>Try Again</h2>
+                <p>You did not pass the exam. Please review the course material and try again.</p>
+                <h3>Your Total Score: {{ total_score }}</h3>
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <h2 class="mt-4">Exam Results</h2>
+        <div class="text-left mt-3">
+            {% for result in results %}
+                <div class="card mb-3 {% if result.is_correct %}border-success{% else %}border-danger{% endif %}">
+                    <div class="card-header {% if result.is_correct %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                        <strong>Question: {{ result.question.question_text }}</strong>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Your Selected Choices:</strong></p>
+                        <ul>
+                            {% for choice in result.selected_choices %}
+                                <li>{{ choice.choice_text }}</li>
+                            {% empty %}
+                                <li>No choices selected</li>
+                            {% endfor %}
+                        </ul>
+                        {% if result.is_correct %}
+                            <p class="text-success"><i class="fas fa-check-circle"></i> Correct Answer!</p>
+                        {% else %}
+                            <p class="text-danger"><i class="fas fa-times-circle"></i> Incorrect Answer.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <a href="{% url 'onlinecourse:course_details' course.id %}" class="btn btn-primary mt-4 mb-5">Back to Course Details</a>
+    </div>
+</body>
+</html>
